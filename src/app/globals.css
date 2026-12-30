@@ -1,0 +1,137 @@
+@import "tailwindcss";
+@import "@fontsource-variable/fraunces";
+@import "@fontsource-variable/fraunces/wght-italic.css";
+@import "@fontsource-variable/figtree";
+@import "@fontsource-variable/newsreader";
+@import "@fontsource-variable/caveat";
+@import "@fontsource-variable/noto-sans-devanagari";
+@import "@fontsource-variable/noto-serif-devanagari";
+@import "leaflet/dist/leaflet.css";
+
+/*
+  Design system — "Dusk & Paper"
+  Midnight navy ink, warm paper neutrals, dusty rose, lavender and soft coral.
+  Each product area re-maps --accent / --soft / --surface through .area-* classes.
+*/
+@theme {
+  --color-midnight: #0b1330;
+  --color-ink: #16224a;
+  --color-ink-2: #2a3866;
+  --color-slate: #5b6a85;
+  --color-mist: #e8ecf4;
+  --color-paper: #f7f1e8;
+  --color-bone: #fcfaf6;
+  --color-sand: #eadfce;
+  --color-rose: #cf8f93;
+  --color-rose-deep: #a8545d;
+  --color-rose-soft: #f3dcdb;
+  --color-lavender: #b7aadb;
+  --color-lavender-deep: #6a5aa6;
+  --color-lavender-soft: #e7e2f4;
+  --color-coral: #ea7458;
+  --color-coral-deep: #c4492f;
+  --color-coral-soft: #fbdcd2;
+  --color-sky: #c9d9ef;
+  --color-butter: #f4e2b0;
+  --color-alert: #b3261e;
+
+  --font-display: "Fraunces Variable", "Noto Serif Devanagari Variable", Georgia, serif;
+  --font-sans: "Figtree Variable", "Noto Sans Devanagari Variable", system-ui, sans-serif;
+  --font-read: "Newsreader Variable", "Noto Serif Devanagari Variable", Georgia, serif;
+  --font-hand: "Caveat Variable", "Noto Serif Devanagari Variable", cursive;
+
+  --animate-rise: rise 0.7s cubic-bezier(0.2, 0.7, 0.2, 1) both;
+  @keyframes rise {
+    from { opacity: 0; transform: translateY(14px); }
+    to { opacity: 1; transform: none; }
+  }
+}
+
+:root {
+  --accent: var(--color-coral);
+  --accent-deep: var(--color-coral-deep);
+  --soft: var(--color-coral-soft);
+  --surface: var(--color-bone);
+  scroll-behavior: smooth;
+}
+.area-pregnancy { --accent: #ea7458; --accent-deep: #ff8fab; --soft: #fbdcd2; --surface: #fcfaf6; }
+.area-health { --accent: #4c6fb0; --accent-deep: #2f4d8a; --soft: #dde6f5; --surface: #f4f6fb; }
+.area-baby { --accent: #d49a3a; --accent-deep: #9a6a12; --soft: #f8e9c4; --surface: #fdf8ec; }
+.area-discover { --accent: #6a5aa6; --accent-deep: #4a3c85; --soft: #e7e2f4; --surface: #f7f5fb; }
+.area-diary { --accent: #8a6bb0; --accent-deep: #5f4488; --soft: #ebe3f5; --surface: #f3ede4; }
+
+html { -webkit-text-size-adjust: 100%; }
+body {
+  font-family: var(--font-sans);
+  background: var(--color-bone);
+  color: var(--color-ink);
+  font-size: 16px;
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+}
+h1, h2, h3, .font-display { font-family: var(--font-display); font-optical-sizing: auto; letter-spacing: -0.015em; }
+.num { font-variant-numeric: tabular-nums lining-nums; font-feature-settings: "tnum"; }
+:focus-visible { outline: 3px solid var(--color-lavender-deep); outline-offset: 2px; border-radius: 4px; }
+::selection { background: var(--color-coral-soft); color: var(--color-midnight); }
+
+.eyebrow { font-size: 0.72rem; letter-spacing: 0.16em; text-transform: uppercase; font-weight: 700; color: var(--accent-deep); }
+.btn {
+  display: inline-flex; align-items: center; justify-content: center; gap: 0.55rem;
+  min-height: 48px; padding: 0.7rem 1.4rem; border-radius: 999px; font-weight: 650; font-size: 0.95rem;
+  transition: transform .2s ease, background-color .2s ease, box-shadow .2s ease; cursor: pointer; text-align: center;
+}
+.btn:active { transform: scale(0.98); }
+.btn-primary { background: var(--color-coral); color: var(--color-midnight); }
+.btn-primary:hover { background: #f08a71; }
+.btn-ink { background: var(--color-ink); color: var(--color-bone); }
+.btn-ink:hover { background: var(--color-ink-2); }
+.btn-line { border: 1.5px solid currentColor; }
+.btn-line:hover { background: rgb(0 0 0 / 0.05); }
+.btn-ghost:hover { background: rgb(0 0 0 / 0.05); }
+.btn:disabled { opacity: .55; cursor: not-allowed; }
+
+.field { width: 100%; min-height: 48px; padding: 0.65rem 0.9rem; border-radius: 10px; border: 1.5px solid #c9cfdd; background: #fff; color: var(--color-ink); }
+.field:focus { border-color: var(--color-lavender-deep); outline: none; box-shadow: 0 0 0 3px var(--color-lavender-soft); }
+label.lbl { display: block; font-size: .82rem; font-weight: 650; margin-bottom: .35rem; color: var(--color-ink-2); }
+.hint { font-size: .8rem; color: var(--color-slate); }
+.err { font-size: .85rem; color: var(--color-alert); font-weight: 600; }
+
+/* Editorial reading column */
+.prose-read { font-family: var(--font-read); font-size: 1.2rem; line-height: 1.75; color: #1c2547; }
+.prose-read h2 { font-size: 1.75rem; margin: 2.4rem 0 .8rem; line-height: 1.2; }
+.prose-read h3 { font-size: 1.3rem; margin: 1.8rem 0 .5rem; }
+.prose-read p { margin: 0 0 1.1rem; }
+.prose-read ul { margin: 0 0 1.2rem; padding-left: 1.2rem; list-style: disc; }
+.prose-read li { margin-bottom: .4rem; }
+.prose-read a { color: var(--color-lavender-deep); text-decoration: underline; text-underline-offset: 3px; }
+.prose-read strong { font-weight: 650; }
+
+/* Diary: ruled paper */
+.paper {
+  background-color: #f8f1e5;
+  background-image: repeating-linear-gradient(to bottom, transparent 0 35px, rgb(106 90 166 / 0.16) 35px 36px);
+  background-position: 0 14px;
+}
+.paper-margin { box-shadow: inset 3px 0 0 rgb(207 143 147 / 0.5); }
+.hand { font-family: var(--font-hand); }
+.diary-text { font-family: var(--font-hand); font-size: 1.55rem; line-height: 36px; color: #2a2150; }
+
+.grain::before {
+  content: ""; position: absolute; inset: 0; pointer-events: none; opacity: .5; mix-blend-mode: multiply;
+  background-image: radial-gradient(rgb(11 19 48 / .05) 1px, transparent 1px); background-size: 4px 4px;
+}
+
+.leaflet-container { font-family: var(--font-sans); z-index: 0; }
+.leaflet-container a { color: var(--color-lavender-deep); }
+
+.scrollx { overflow-x: auto; scrollbar-width: thin; -webkit-overflow-scrolling: touch; }
+
+@media print {
+  header, footer, nav, .no-print, .btn { display: none !important; }
+  body { background: #fff; }
+  .prose-read { font-size: 12pt; }
+  a[href^="http"]::after { content: " (" attr(href) ")"; font-size: 9pt; color: #555; }
+}
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation-duration: .001ms !important; animation-iteration-count: 1 !important; transition-duration: .001ms !important; scroll-behavior: auto !important; }
+}
